@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Онлайн-тренировки с персональным тренером Анной Баклановой: занятия по видеосвязи и сопровождение с разбором техники." />
+  <meta name="theme-color" content="#173f35" />
+  <title>Анна Бакланова — персональный тренер онлайн</title>
+  <style>
+    :root {
+      --ink: #173f35;
+      --paper: #f7f2e9;
+      --card: #fffaf3;
+      --coral: #ef745f;
+      --lime: #d6ef93;
+      --muted: #64746e;
+      --line: rgba(23, 63, 53, .16);
+      --shadow: 0 24px 70px rgba(23, 63, 53, .13);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .announcement {
+      padding: 9px 16px;
+      text-align: center;
+      background: var(--lime);
+      border-bottom: 1px solid var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .03em;
+    }
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--ink); color: var(--lime);
+      font-size: 18px; transform: rotate(-8deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 700; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:not(.button):hover { color: var(--coral); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 50px; padding: 0 21px; border-radius: 999px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      border: 1.5px solid var(--ink); font-weight: 800; transition: .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(23,63,53,.18); }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.coral { background: var(--coral); border-color: var(--coral); color: #182f29; }
+
+    .hero {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto; padding: 48px 0 76px;
+      display: grid; grid-template-columns: 1.08fr .92fr; gap: 66px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
+      font-size: 12px; font-weight: 850; text-transform: uppercase; letter-spacing: .12em;
+      background: rgba(255,255,255,.35);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 5px rgba(239,116,95,.15); }
+    h1 { margin: 22px 0 20px; font-size: clamp(52px, 7.3vw, 104px); line-height: .91; letter-spacing: -.065em; max-width: 760px; }
+    h1 em { color: var(--coral); font-style: normal; }
+    .hero-copy { max-width: 610px; margin: 0; font-size: clamp(18px, 2vw, 22px); color: #3f5b52; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .mini-proof { display: flex; flex-wrap: wrap; gap: 18px 26px; margin-top: 29px; font-size: 13px; font-weight: 760; }
+    .mini-proof span::before { content: "✓"; color: var(--coral); margin-right: 7px; }
+
+    .hero-visual { position: relative; min-height: 610px; }
+    .photo {
+      position: absolute; inset: 0 22px 0 0; overflow: hidden;
+      border-radius: 44px 44px 160px 44px; box-shadow: var(--shadow);
+      border: 1px solid var(--line); background: #dfe4d2;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .price-sticker {
+      position: absolute; right: -14px; top: 46px; width: 152px; aspect-ratio: 1;
+      border-radius: 50%; background: var(--lime); border: 2px solid var(--ink);
+      display: grid; place-items: center; text-align: center; transform: rotate(7deg);
+      box-shadow: 8px 9px 0 var(--ink); font-size: 12px; font-weight: 800; line-height: 1.2;
+    }
+    .price-sticker b { display: block; font-size: 25px; letter-spacing: -.04em; }
+    .scribble {
+      position: absolute; left: -28px; bottom: 36px; width: 205px;
+      padding: 17px 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line);
+      box-shadow: var(--shadow); font-weight: 800; transform: rotate(-3deg);
+    }
+    .scribble small { display: block; margin-top: 4px; color: var(--muted); font-weight: 600; }
+
+    section { padding: 96px 0; }
+    .section-inner { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 42px; }
+    .section-kicker { color: var(--coral); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .14em; }
+    h2 { margin: 8px 0 0; font-size: clamp(39px, 5vw, 66px); line-height: .98; letter-spacing: -.055em; }
+    .section-note { max-width: 390px; color: var(--muted); }
+
+    .services { background: var(--ink); color: #f8f3e8; overflow: hidden; }
+    .services .section-note { color: #b7c8c0; }
+    .services .section-kicker { color: var(--lime); }
+    .carousel-shell { position: relative; }
+    .carousel {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(320px, 48%);
+      gap: 18px; overflow-x: auto; overscroll-behavior-inline: contain;
+      scroll-snap-type: inline mandatory; scrollbar-width: none; padding: 6px 2px 24px;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .service-card {
+      min-height: 430px; padding: 34px; border-radius: var(--radius); scroll-snap-align: start;
+      color: var(--ink); background: var(--card); display: flex; flex-direction: column;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .service-card:nth-child(2) { background: var(--lime); }
+    .service-num { font-size: 12px; font-weight: 900; letter-spacing: .12em; }
+    .service-card h3 { margin: 42px 0 14px; font-size: clamp(30px, 4vw, 47px); line-height: 1; letter-spacing: -.045em; }
+    .service-card p { color: #4a6259; font-size: 17px; max-width: 520px; }
+    .features { display: grid; gap: 8px; margin: 8px 0 30px; padding: 0; list-style: none; font-size: 14px; font-weight: 720; }
+    .features li::before { content: "↗"; margin-right: 9px; color: var(--coral); }
+    .service-footer { margin-top: auto; display: flex; align-items: end; justify-content: space-between; gap: 14px; }
+    .price { font-size: 13px; font-weight: 700; }
+    .price b { display: block; font-size: 34px; letter-spacing: -.04em; }
+    .carousel-controls { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+    .arrow {
+      width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.36);
+      color: #fff; background: transparent; font-size: 21px; cursor: pointer;
+    }
+    .arrow:hover { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.32); }
+    .step-icon { width: 52px; height: 52px; border-radius: 18px; background: var(--coral); display: grid; place-items: center; font-size: 21px; }
+    .step h3 { margin: 32px 0 8px; font-size: 24px; letter-spacing: -.03em; }
+    .step p { margin: 0; color: var(--muted); }
+
+    .fit-banner {
+      margin-top: 18px; padding: 35px; border-radius: 30px;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px;
+      background: var(--coral); color: #17342c;
+    }
+    .fit-banner h3 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 46px); letter-spacing: -.045em; }
+    .fit-banner p { margin: 0; max-width: 650px; }
+
+    .faq { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+    summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; font-size: 20px; font-weight: 800; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content: "+"; font-size: 25px; color: var(--coral); }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 15px 0 0; max-width: 760px; color: var(--muted); }
+
+    .final { padding-top: 10px; padding-bottom: 110px; }
+    .final-card {
+      padding: clamp(34px, 7vw, 80px); border-radius: 40px;
+      background: var(--lime); text-align: center; position: relative; overflow: hidden;
+      border: 1px solid var(--ink);
+    }
+    .final-card::before, .final-card::after { content:""; position:absolute; border:2px solid var(--ink); border-radius:50%; opacity:.3; }
+    .final-card::before { width:260px; height:260px; left:-120px; top:-140px; }
+    .final-card::after { width:190px; height:190px; right:-60px; bottom:-110px; }
+    .final-card h2 { max-width: 820px; margin: 0 auto 18px; }
+    .final-card p { max-width: 610px; margin: 0 auto 28px; color: #405c52; font-size: 18px; }
+    .final-card .button { position: relative; z-index: 1; }
+    footer { border-top: 1px solid var(--line); padding: 27px 0; font-size: 13px; color: var(--muted); }
+    .footer-inner { width: min(1180px, calc(100% - 32px)); margin: auto; display: flex; justify-content: space-between; gap: 18px; }
+    .prototype-label { font-weight: 750; color: var(--coral); }
+
+    @media (max-width: 850px) {
+      .nav-links a:not(.button) { display:none; }
+      .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; }
+      .hero-visual { min-height: 560px; }
+      .photo { right: 0; }
+      .carousel { grid-auto-columns: 86%; }
+      .steps { grid-template-columns: 1fr; }
+      .fit-banner { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .announcement { font-size: 11px; }
+      .nav { height: 70px; }
+      .brand span:last-child { display:none; }
+      .nav .button { min-height: 44px; padding-inline: 16px; }
+      h1 { font-size: 55px; }
+      .hero-copy { font-size: 18px; }
+      .hero-actions .button { width: 100%; }
+      .hero-visual { min-height: 470px; }
+      .photo { border-radius: 32px 32px 110px 32px; }
+      .price-sticker { width: 122px; right: -4px; top: 24px; }
+      .price-sticker b { font-size: 21px; }
+      .scribble { left: -4px; bottom: 18px; width: 182px; }
+      section { padding: 72px 0; }
+      .carousel { grid-auto-columns: 93%; }
+      .service-card { min-height: 500px; padding: 27px; }
+      .service-footer { align-items: stretch; flex-direction: column; }
+      .service-footer .button { width: 100%; }
+      .carousel-controls { display:none; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">ОНЛАЙН • ИЗ ДОМА ИЛИ ЗАЛА • В ТВОЁМ ТЕМПЕ</div>
+  <header>
+    <nav class="nav" aria-label="Главная навигация">
+      <a class="brand" href="#top" aria-label="Анна Бакланова — наверх">
+        <span class="brand-mark">АБ</span><span>Анна Бакланова</span>
+      </a>
+      <div class="nav-links">
+        <a href="#formats">Форматы</a><a href="#process">Как это работает</a><a href="#faq">Вопросы</a>
+        <a class="button" href="https://t.me/abaklanova0404" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> персональные тренировки онлайн</div>
+        <h1>Сильнее.<br><em>Увереннее.</em><br>По-своему.</h1>
+        <p class="hero-copy">Тренировки, которые встраиваются в твою жизнь: занимаемся по видеосвязи или работаем в формате сопровождения с разбором техники.</p>
+        <div class="hero-actions">
+          <a class="button coral" href="#formats">Выбрать формат ↓</a>
+          <a class="button secondary" href="https://t.me/abaklanova0404" target="_blank" rel="noopener">Задать вопрос</a>
+        </div>
+        <div class="mini-proof"><span>Индивидуальный план</span><span>Дом или зал</span><span>Обратная связь</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Инвентарь для домашней тренировки">
+        <div class="photo"><img src="assets/training-corner.png" alt="Коврик, гантели и резинки для домашней тренировки" /></div>
+        <div class="price-sticker">занятие по видео<br><b>2 500 ₽</b><span>за 60 минут</span></div>
+        <div class="scribble">Не нужен идеальный старт<small>Начинаем с того, что уже есть</small></div>
+      </div>
+    </section>
+
+    <section class="services" id="formats">
+      <div class="section-inner">
+        <div class="section-head">
+          <div><div class="section-kicker">Форматы и цены</div><h2>Выбери удобный<br>способ заниматься</h2></div>
+          <p class="section-note">Два простых формата: встречаемся в назначенное время или работаем гибко, без привязки к расписанию.</p>
+        </div>
+        <div class="carousel-shell">
+          <div class="carousel" id="servicesCarousel" aria-label="Форматы занятий">
+            <article class="service-card">
+              <div class="service-num">01 / ВМЕСТЕ В ЭФИРЕ</div>
+              <h3>Тренировка<br>по видеосвязи</h3>
+              <p>Созваниваемся и проводим полноценную персональную тренировку — из дома или из зала.</p>
+              <ul class="features"><li>60 минут один на один</li><li>Контроль техники в моменте</li><li>Упражнения под твой уровень и инвентарь</li></ul>
+              <div class="service-footer"><div class="price">стоимость занятия<b>2 500 ₽</b></div><a class="button" href="https://t.me/abaklanova0404" target="_blank" rel="noopener">Узнать про окна ↗</a></div>
+            </article>
+            <article class="service-card">
+              <div class="service-num">02 / ГИБКИЙ ГРАФИК</div>
+              <h3>Онлайн-<br>сопровождение</h3>
+              <p>Тренируешься в удобное время, присылаешь видео упражнений и получаешь подробную корректировку.</p>
+              <ul class="features"><li>Индивидуальная программа</li><li>Видео с техникой и материалами</li><li>Рекомендации в фото- и видеоформате</li></ul>
+              <div class="service-footer"><div class="price">стоимость сопровождения<b>8 000 ₽ / мес.</b></div><a class="button" href="https://t.me/abaklanova0404" target="_blank" rel="noopener">Обсудить формат ↗</a></div>
+            </article>
+          </div>
+          <div class="carousel-controls" aria-label="Управление каруселью">
+            <button class="arrow" type="button" id="prev" aria-label="Предыдущий формат">←</button>
+            <button class="arrow" type="button" id="next" aria-label="Следующий формат">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-inner">
+        <div class="section-head">
+          <div><div class="section-kicker">Без лишней сложности</div><h2>Как начинаем</h2></div>
+          <p class="section-note">Сначала разбираемся с задачей и возможностями — и только потом выбираем нагрузку.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-icon">💬</div><h3>Знакомимся</h3><p>Ты пишешь о своей цели, опыте, самочувствии и удобном графике.</p></article>
+          <article class="step"><div class="step-icon">📝</div><h3>Заполняешь анкету</h3><p>Фиксируем важные детали и выбираем подходящий формат работы.</p></article>
+          <article class="step"><div class="step-icon">↗</div><h3>Начинаем двигаться</h3><p>Стартуем с доступного инвентаря дома или тренируемся в зале.</p></article>
+        </div>
+        <div class="fit-banner">
+          <div><h3>Можно начать с того, что есть</h3><p>Коврик, резинки, небольшие гантели — программу можно адаптировать под домашние условия и докупать инвентарь только при необходимости.</p></div>
+          <a class="button" href="https://t.me/abaklanova0404" target="_blank" rel="noopener">Написать Анне ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="section-inner">
+        <div class="section-head"><div><div class="section-kicker">Коротко о главном</div><h2>Вопросы</h2></div></div>
+        <details><summary>Можно заниматься дома?</summary><p>Да. Перед стартом обсудим, какой инвентарь уже есть, и адаптируем упражнения под домашние условия.</p></details>
+        <details><summary>Что выбрать: видеосвязь или сопровождение?</summary><p>Если тебе важны фиксированное время и контроль в процессе — подойдёт видеосвязь. Если нужен гибкий график — сопровождение с видеоотчётами.</p></details>
+        <details><summary>Нужно ли сразу покупать инвентарь?</summary><p>Нет. Сначала можно оценить то, что уже есть, а затем при необходимости добавить резинки, гантели или другой компактный инвентарь.</p></details>
+        <details><summary>Как узнать свободное время?</summary><p>Напиши Анне в Telegram: она уточнит актуальные окна и пришлёт анкету перед началом занятий.</p></details>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="section-inner">
+        <div class="final-card"><div class="section-kicker">Готов начать?</div><h2>Выберем формат под твою цель и график</h2><p>Расскажи, где планируешь заниматься и какой результат хочешь получить.</p><a class="button" href="https://t.me/abaklanova0404" target="_blank" rel="noopener">Написать в Telegram ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><span>© 2026 Анна Бакланова</span><span class="prototype-label">Прототип — тексты и фото можно заменить</span></div></footer>
+
+  <script>
+    const carousel = document.getElementById('servicesCarousel');
+    const move = (direction) => carousel.scrollBy({ left: direction * carousel.clientWidth * .72, behavior: 'smooth' });
+    document.getElementById('prev').addEventListener('click', () => move(-1));
+    document.getElementById('next').addEventListener('click', () => move(1));
+  </script>
+</body>
+</html>
